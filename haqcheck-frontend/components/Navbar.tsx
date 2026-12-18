@@ -1,0 +1,5 @@
+import Link from 'next/link';
+import { Scale } from 'lucide-react';
+export default function Navbar() {
+  return <header className="sticky top-0 z-20 border-b border-emerald-100 bg-white/95 backdrop-blur"><div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3"><Link href="/" className="flex items-center gap-2"><span className="rounded-xl bg-brand-600 p-2 text-white"><Scale size={21}/></span><span className="text-lg font-extrabold tracking-tight">HaqCheck <span className="text-brand-600">AI</span><span className="ml-2 hidden text-xs font-medium text-slate-500 sm:inline">Know your rights</span></span></Link><nav className="flex items-center gap-3 text-sm font-semibold text-slate-600 sm:gap-6"><Link className="hover:text-brand-600" href="/">Home</Link><Link className="hover:text-brand-600" href="/dashboard">Dashboard</Link><Link className="hover:text-brand-600" href="/ask">Ask</Link><Link className="rounded-lg bg-brand-600 px-3 py-2 text-white hover:bg-brand-700" href="/complaint">Get help</Link></nav></div></header>;
+}

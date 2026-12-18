@@ -1,0 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f7faf8; color:#17231e; font-family:'DM Sans',Arial,sans-serif; }
+.urdu { font-family:'Noto Nastaliq Urdu',serif; line-height:2.1; }
+button, input, textarea { font:inherit; }
