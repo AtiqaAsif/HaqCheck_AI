@@ -1,0 +1,32 @@
+[FICTIONAL SAMPLE FOR TESTING — not a real bill]
+
+LAHORE ELECTRIC SUPPLY COMPANY (LESCO)
+Electricity Bill — December 2026
+
+Consumer Name: Ahmed Raza
+Consumer Address: House 12, Street 4, Model Town, Lahore
+Reference Number: 04-12345-6789012
+Meter Number: MTR-884120
+Tariff Category: Domestic A-1
+
+Billing Period: 01 November 2026 to 30 November 2026
+Units Consumed: 342 kWh
+Previous Reading: 12,480
+Current Reading: 12,822
+
+Charges:
+Electricity Charges: PKR 6,920
+Fuel Price Adjustment: PKR 610
+Electricity Duty: PKR 180
+GST: PKR 740
+Total Payable Within Due Date: PKR 8,450
+
+Due Date: 28 December 2026
+Amount Payable After Due Date: PKR 9,300
+Late Payment Surcharge: PKR 850 will be added if payment is not received by the due date.
+
+Terms and Conditions:
+1. Payment must be made by the due date shown on this bill. A late payment surcharge applies after the due date.
+2. If the consumer believes the bill is incorrect, a complaint may be filed with the concerned Sub-Division Office along with a copy of this bill and the consumer's CNIC.
+3. Electricity supply may be disconnected if the bill remains unpaid for more than two consecutive billing cycles, after prior notice.
+4. This bill is computer generated and does not require a signature.

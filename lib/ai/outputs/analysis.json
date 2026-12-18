@@ -1,0 +1,78 @@
+{
+  "document_type": "electricity_bill",
+  "summary_urdu": "یہ لیسکو (LESCO) کا دسمبر 2026 کا بجلی کا بل ہے جو احمد رضا کے نام پر ہے۔",
+  "parties": [
+    {
+      "name": "LAHORE ELECTRIC SUPPLY COMPANY (LESCO)",
+      "role": "جاری کنندہ"
+    },
+    {
+      "name": "Ahmed Raza",
+      "role": "صارف"
+    }
+  ],
+  "amounts": [
+    {
+      "label": "بل کی کل رقم (وقت پر ادائیگی)",
+      "value": "PKR 8,450",
+      "source_quote": "Total Payable Within Due Date: PKR 8,450",
+      "page": 1
+    },
+    {
+      "label": "بل کی کل رقم (آخری تاریخ کے بعد)",
+      "value": "PKR 9,300",
+      "source_quote": "Amount Payable After Due Date: PKR 9,300",
+      "page": 1
+    }
+  ],
+  "deadlines": [
+    {
+      "label": "بل جمع کروانے کی آخری تاریخ",
+      "date": "28 December 2026",
+      "consequence_urdu": "آخری تاریخ کے بعد 850 روپے جرمانہ لگے گا اور بل کی رقم بڑھ جائے گی۔",
+      "source_quote": "Due Date: 28 December 2026",
+      "page": 1
+    }
+  ],
+  "obligations_urdu": [
+    "بل کی رقم مقررہ تاریخ تک ادا کرنی ہوگی۔",
+    "اگر بل غلط ہو تو متعلقہ سب ڈویژن آفس میں شکایت درج کروائیں۔"
+  ],
+  "risk_flags": [
+    {
+      "title_urdu": "لیٹ فیس کا جرمانہ",
+      "severity": "medium",
+      "explanation_urdu": "اگر آپ آخری تاریخ تک بل ادا نہیں کرتے تو آپ کو 850 روپے اضافی جرمانہ دینا پڑے گا۔",
+      "source_quote": "Late Payment Surcharge: PKR 850 will be added if payment is not received by the due date.",
+      "page": 1
+    },
+    {
+      "title_urdu": "بجلی منقطع ہونے کا خطرہ",
+      "severity": "high",
+      "explanation_urdu": "اگر آپ مسلسل دو مہینوں تک بل ادا نہیں کرتے تو بجلی کا کنکشن کاٹا جا سکتا ہے۔",
+      "source_quote": "Electricity supply may be disconnected if the bill remains unpaid for more than two consecutive billing cycles",
+      "page": 1
+    }
+  ],
+  "reference_numbers": [
+    {
+      "label": "Reference Number",
+      "value": "04-12345-6789012"
+    }
+  ],
+  "key_facts": [
+    {
+      "label_urdu": "استعمال شدہ یونٹس",
+      "value": "342 kWh",
+      "source_quote": "Units Consumed: 342 kWh",
+      "page": 1
+    },
+    {
+      "label_urdu": "میٹر نمبر",
+      "value": "MTR-884120",
+      "source_quote": "Meter Number: MTR-884120",
+      "page": 1
+    }
+  ],
+  "extraction_confidence": "high"
+}

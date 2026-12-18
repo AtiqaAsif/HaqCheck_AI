@@ -1,0 +1,50 @@
+[
+  {
+    "id": "electricity-bill-where-to-complain",
+    "retrieved_date": "2026-12-18",
+    "source_name": "NEPRA Consumer Service Manual (CSM), revised as on 26 November 2025, Chapter 10 (clauses 10.1 and 10.3.2)",
+    "source_url": "https://nepra.org.pk/Legislation/7-Manuals/2025/CONSUMER%20SERVICE%20MANUAL%20(CSM)%20REVISED%202025.pdf",
+    "text": "If your electricity bill is wrong, you can complain about the wrong bill to your electricity distribution company (DISCO). Complaints about meter reading and billing are handled by the electricity distribution company (DISCO). Consumers can approach the Consumer Services Center for all types of complaints. One Window Operations in DISCO offices also receive complaints and give the consumer an acknowledgement with definite dates for the reply. Billing complaints are registered at the Sub Divisional Office, the Consumer Service Center, or the One-Window Operation, and the complainant is given dates for rectification. Keep the acknowledgement and the promised reply date for follow-up.",
+    "title": "Where to register an electricity billing complaint"
+  },
+  {
+    "id": "electricity-bill-complaint-channels-118",
+    "retrieved_date": "2026-12-18",
+    "source_name": "Power Information Technology Company (PITC) Customer Complaint Management System (CCMS)",
+    "source_url": "http://bill.pitc.com.pk/ccms",
+    "text": "To complain about a wrong electricity bill by phone, SMS or email: A consumer can file an electricity complaint orally or in writing; a written complaint is recommended because accurate information helps resolve it quickly, and supporting documents can be provided. The complaint channels listed by PITC are: call the Contact Centre at 118, send an SMS to 8118, or email ccms@pitc.com.pk. If the complaint is not resolved satisfactorily, it can be escalated in writing to the Head, Quality and Assurance, at qaccms@pitc.com.pk.",
+    "title": "Complaint channels: 118 helpline, SMS 8118 and email"
+  },
+  {
+    "id": "electricity-bill-wrong-reading-timeline",
+    "retrieved_date": "2026-12-18",
+    "source_name": "NEPRA Consumer Service Manual (CSM), revised as on 26 November 2025, clause 10.3.1(a)",
+    "source_url": "https://nepra.org.pk/Legislation/7-Manuals/2025/CONSUMER%20SERVICE%20MANUAL%20(CSM)%20REVISED%202025.pdf",
+    "text": "Errors in an electricity bill arising from a wrong meter reading or a wrong calculation of charges are to be entertained for redressal or reply within 7 days from the receipt of the complaint. The 7-day period runs from when the DISCO receives the complaint, so the consumer should keep a dated acknowledgement of filing.",
+    "title": "Timeline for wrong meter reading or wrong calculation complaints"
+  },
+  {
+    "id": "electricity-bill-late-surcharge-timeline",
+    "retrieved_date": "2026-12-18",
+    "source_name": "NEPRA Consumer Service Manual (CSM), revised as on 26 November 2025, clauses 10.3.1(d), 10.3.1(e) and 10.3.1(f)",
+    "source_url": "https://nepra.org.pk/Legislation/7-Manuals/2025/CONSUMER%20SERVICE%20MANUAL%20(CSM)%20REVISED%202025.pdf",
+    "text": "A complaint about wrong application of the late payment surcharge (LPS), for example because a bank scroll was received late or lost, is to be dealt with within 3 days of receipt of the complaint. Adjustments including extension of the due date and waiver of LPS are also within 3 days from receipt of the complaint. If bill delivery was delayed so the consumer did not get seven clear days for payment, the competent DISCO officer can extend the due date for payment without LPS.",
+    "title": "Timeline for wrong late payment surcharge and due-date extension"
+  },
+  {
+    "id": "electricity-bill-other-billing-timelines",
+    "retrieved_date": "2026-12-18",
+    "source_name": "NEPRA Consumer Service Manual (CSM), revised as on 26 November 2025, clauses 10.3.1(g) to 10.3.1(l)",
+    "source_url": "https://nepra.org.pk/Legislation/7-Manuals/2025/CONSUMER%20SERVICE%20MANUAL%20(CSM)%20REVISED%202025.pdf",
+    "text": "Complaints regarding detection bills are to be settled by the DISCO within 15 days from receipt of the complaint. Complaints about change of tariff are to be resolved within 30 days from receipt of the complaint. If a paid amount is included again in the next month's bill, the Revenue Officer, Bank Manager or Incharge Post Office where the last bill was paid can amend the bill the same day on production of the original previous paid bill. Arithmetical errors can be corrected forthwith on receipt of the complaint, and a duplicate bill can be issued the same day; consumers with internet can also download bills from the DISCO website.",
+    "title": "Timelines for detection bills, tariff change, paid amount shown again and duplicate bills"
+  },
+  {
+    "id": "electricity-bill-escalation-nepra-poi",
+    "retrieved_date": "2026-12-18",
+    "source_name": "NEPRA Consumer Service Manual (CSM), revised as on 26 November 2025, Chapter 15 (clauses 15.1.1 to 15.1.5)",
+    "source_url": "https://nepra.org.pk/Legislation/7-Manuals/2025/CONSUMER%20SERVICE%20MANUAL%20(CSM)%20REVISED%202025.pdf",
+    "text": "If the consumer is not satisfied with the DISCO's response or decision, or the DISCO does not reply at all, the consumer may file a complaint with the Provincial Office of Inspection about metering, billing and collection of tariff under section 38 of the NEPRA Act; an appeal against that office's order can be made to NEPRA within thirty days of receiving the order. Under section 39, a consumer may file a written complaint with NEPRA against a licensee for contravention of the Act or any order, rule, regulation, licence or instruction, processed under the Complaint Handling and Dispute Resolution (Procedure) Rules, 2015. Under section 35-A, a consumer may complain to NEPRA about over-billing, non-compliance with metering and approved-charge instructions, disconnection for non-payment, electricity theft, and use of energy for a purpose other than the one it was supplied for.",
+    "title": "Escalation if the DISCO does not resolve the complaint: Provincial Office of Inspection and NEPRA"
+  }
+]

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project-specific
+*.pdf
+*.log
+*.tmp
+mock-analysis.json
+knowledge-base-sample.json
+HaqCheck-AI-Team-Briefs.txt
+README-MEHAK-FIRST-STEPS.md
