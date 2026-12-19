@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-19T03:52:18.689Z",
+  "chunks": [
+    {
+      "id": "kb_sample_md_chunk_0",
+      "docId": "kb_sample_md",
+      "source": "kb",
+      "title": "Placeholder Consumer Billing Rights Guide",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "text": "> **PLACEHOLDER**: This is a sample knowledge-base file (`kb/_sample.md`) for pipeline testing. Team members should replace or add real `.md`, `.txt`, or `.json` files in `/kb/`.\n\nIf a consumer receives an electricity bill with an incorrect meter reading or late payment surcharge, they can file a complaint with their distribution company (DISCO) consumer service center or call the 118 helpline. Keep a dated acknowledgement receipt for follow-up.",
+      "ordinal": 0,
+      "sourceUrl": "https://nepra.org.pk/",
+      "sourceDate": "2026-12-18"
+    }
+  ]
+}

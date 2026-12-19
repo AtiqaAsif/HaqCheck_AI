@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-19T03:52:20.562Z",
+  "samples": [
+    {
+      "id": "electricity-bill",
+      "title": "Sample Electricity Bill (LESCO)",
+      "filename": "electricity-bill.txt",
+      "mimeType": "text/plain",
+      "description": "Fictional Pakistani electricity bill with due date, units, and late surcharge terms.",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "text": "[FICTIONAL SAMPLE FOR TESTING — not a real bill]\n\nLAHORE ELECTRIC SUPPLY COMPANY (LESCO)\nElectricity Bill — December 2026\n\nConsumer Name: Ahmed Raza\nConsumer Address: House 12, Street 4, Model Town, Lahore\nReference Number: 04-12345-6789012\nMeter Number: MTR-884120\nTariff Category: Domestic A-1\n\nBilling Period: 01 November 2026 to 30 November 2026\nUnits Consumed: 342 kWh\nPrevious Reading: 12,480\nCurrent Reading: 12,822\n\nCharges:\nElectricity Charges: PKR 6,920\nFuel Price Adjustment: PKR 610\nElectricity Duty: PKR 180\nGST: PKR 740\nTotal Payable Within Due Date: PKR 8,450\n\nDue Date: 28 December 2026\nAmount Payable After Due Date: PKR 9,300\nLate Payment Surcharge: PKR 850 will be added if payment is not received by the due date.\n\nTerms and Conditions:\n1. Payment must be made by the due date shown on this bill. A late payment surcharge applies after the due date.\n2. If the consumer believes the bill is incorrect, a complaint may be filed with the concerned Sub-Division Office along with a copy of this bill and the consumer's CNIC.\n3. Electricity supply may be disconnected if the bill remains unpaid for more than two consecutive billing cycles, after prior notice.\n4. This bill is computer generated and does not require a signature.",
+          "source": "text",
+          "charCount": 1244
+        }
+      ],
+      "text": "[[PAGE 1]]\n[FICTIONAL SAMPLE FOR TESTING — not a real bill]\n\nLAHORE ELECTRIC SUPPLY COMPANY (LESCO)\nElectricity Bill — December 2026\n\nConsumer Name: Ahmed Raza\nConsumer Address: House 12, Street 4, Model Town, Lahore\nReference Number: 04-12345-6789012\nMeter Number: MTR-884120\nTariff Category: Domestic A-1\n\nBilling Period: 01 November 2026 to 30 November 2026\nUnits Consumed: 342 kWh\nPrevious Reading: 12,480\nCurrent Reading: 12,822\n\nCharges:\nElectricity Charges: PKR 6,920\nFuel Price Adjustment: PKR 610\nElectricity Duty: PKR 180\nGST: PKR 740\nTotal Payable Within Due Date: PKR 8,450\n\nDue Date: 28 December 2026\nAmount Payable After Due Date: PKR 9,300\nLate Payment Surcharge: PKR 850 will be added if payment is not received by the due date.\n\nTerms and Conditions:\n1. Payment must be made by the due date shown on this bill. A late payment surcharge applies after the due date.\n2. If the consumer believes the bill is incorrect, a complaint may be filed with the concerned Sub-Division Office along with a copy of this bill and the consumer's CNIC.\n3. Electricity supply may be disconnected if the bill remains unpaid for more than two consecutive billing cycles, after prior notice.\n4. This bill is computer generated and does not require a signature.",
+      "chunks": [
+        {
+          "id": "sample_electricity-bill_chunk_0",
+          "docId": "sample_electricity-bill",
+          "source": "document",
+          "title": "electricity-bill.txt",
+          "pageStart": 1,
+          "pageEnd": 1,
+          "text": "[FICTIONAL SAMPLE FOR TESTING — not a real bill]\n\nLAHORE ELECTRIC SUPPLY COMPANY (LESCO)\nElectricity Bill — December 2026\n\nConsumer Name: Ahmed Raza\nConsumer Address: House 12, Street 4, Model Town, Lahore\nReference Number: 04-12345-6789012\nMeter Number: MTR-884120\nTariff Category: Domestic A-1\n\nBilling Period: 01 November 2026 to 30 November 2026\nUnits Consumed: 342 kWh\nPrevious Reading: 12,480\nCurrent Reading: 12,822\n\nCharges:\nElectricity Charges: PKR 6,920\nFuel Price Adjustment: PKR 610\nElectricity Duty: PKR 180\nGST: PKR 740\nTotal Payable Within Due Date: PKR 8,450\n\nDue Date: 28 December 2026\nAmount Payable After Due Date: PKR 9,300\nLate Payment Surcharge: PKR 850 will be added if payment is not received by the due date.\n\nTerms and Conditions:\n1. Payment must be made by the due date shown on this bill. A late payment surcharge applies after the due date.\n2. If the consumer believes the bill is incorrect, a complaint may be filed with the concerned Sub-Division Office along with a copy of this bill and the consumer's CNIC.\n3. Electricity supply may be disconnected if the bill remains unpaid for more than two consecutive billing cycles, after prior notice.\n4. This bill is computer generated and does not require a signature.",
+          "ordinal": 0
+        }
+      ]
+    },
+    {
+      "id": "tenancy-contract",
+      "title": "Sample Tenancy Agreement",
+      "filename": "tenancy-contract.txt",
+      "mimeType": "text/plain",
+      "description": "Fictional residential tenancy contract with rent, deposit, and notice clauses.",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "text": "[FICTIONAL SAMPLE FOR TESTING — not a real contract]\n\nRESIDENTIAL TENANCY AGREEMENT (SAMPLE)\nCity: Islamabad\n\n1. Parties: Landlord (Kamran Siddiqui) and Tenant (Sana Tariq).\n2. Monthly Rent: PKR 45,000 payable on or before the 5th of each calendar month.\n3. Security Deposit: PKR 90,000 refundable within 15 days of vacating the premises, subject to deduction for unpaid utility bills or documented damage beyond normal wear and tear.\n4. Notice Period: Either party may terminate this agreement by giving 30 days written notice.\n5. Annual Increment: Rent may be increased by up to 10% upon annual renewal by mutual written consent.",
+          "source": "text",
+          "charCount": 631
+        }
+      ],
+      "text": "[[PAGE 1]]\n[FICTIONAL SAMPLE FOR TESTING — not a real contract]\n\nRESIDENTIAL TENANCY AGREEMENT (SAMPLE)\nCity: Islamabad\n\n1. Parties: Landlord (Kamran Siddiqui) and Tenant (Sana Tariq).\n2. Monthly Rent: PKR 45,000 payable on or before the 5th of each calendar month.\n3. Security Deposit: PKR 90,000 refundable within 15 days of vacating the premises, subject to deduction for unpaid utility bills or documented damage beyond normal wear and tear.\n4. Notice Period: Either party may terminate this agreement by giving 30 days written notice.\n5. Annual Increment: Rent may be increased by up to 10% upon annual renewal by mutual written consent.",
+      "chunks": [
+        {
+          "id": "sample_tenancy-contract_chunk_0",
+          "docId": "sample_tenancy-contract",
+          "source": "document",
+          "title": "tenancy-contract.txt",
+          "pageStart": 1,
+          "pageEnd": 1,
+          "text": "[FICTIONAL SAMPLE FOR TESTING — not a real contract]\n\nRESIDENTIAL TENANCY AGREEMENT (SAMPLE)\nCity: Islamabad\n\n1. Parties: Landlord (Kamran Siddiqui) and Tenant (Sana Tariq).\n2. Monthly Rent: PKR 45,000 payable on or before the 5th of each calendar month.\n3. Security Deposit: PKR 90,000 refundable within 15 days of vacating the premises, subject to deduction for unpaid utility bills or documented damage beyond normal wear and tear.\n4. Notice Period: Either party may terminate this agreement by giving 30 days written notice.\n5. Annual Increment: Rent may be increased by up to 10% upon annual renewal by mutual written consent.",
+          "ordinal": 0
+        }
+      ]
+    }
+  ]
+}

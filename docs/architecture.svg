@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 500" width="1160" height="500" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1160" height="500" rx="16" fill="#f8fafc"/>
+  <text x="36" y="42" font-size="22" font-weight="700" fill="#0f172a">HaqCheck AI — Document, Sample Safety Net &amp; Retrieval Pipeline</text>
+
+  <!-- Row 1: Ingestion Pipeline -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="76" width="145" height="72" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <text x="108" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Browser</text>
+    <text x="108" y="129" text-anchor="middle" font-size="12" fill="#475569">PDF / Image / Text</text>
+  </g>
+
+  <line x1="181" y1="112" x2="220" y2="112" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="224" y="76" width="150" height="72" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+    <text x="299" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#065f46">Upload API</text>
+    <text x="299" y="129" text-anchor="middle" font-size="12" fill="#047857">POST /api/upload</text>
+  </g>
+
+  <line x1="374" y1="112" x2="413" y2="112" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="417" y="76" width="165" height="72" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <text x="499" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Extract / Vision</text>
+    <text x="499" y="129" text-anchor="middle" font-size="12" fill="#475569">unpdf + Gemini/OpenAI</text>
+  </g>
+
+  <line x1="582" y1="112" x2="621" y2="112" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="625" y="76" width="165" height="72" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <text x="707" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Clean &amp; Mark</text>
+    <text x="707" y="129" text-anchor="middle" font-size="12" fill="#475569">[[PAGE N]] + Urdu norm</text>
+  </g>
+
+  <line x1="790" y1="112" x2="829" y2="112" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="833" y="76" width="125" height="72" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <text x="895" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Chunker</text>
+    <text x="895" y="129" text-anchor="middle" font-size="12" fill="#475569">~800 tok / 100 ovl</text>
+  </g>
+
+  <line x1="958" y1="112" x2="992" y2="112" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="996" y="76" width="124" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="1058" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">Store</text>
+    <text x="1058" y="129" text-anchor="middle" font-size="12" fill="#1d4ed8">KV (24h TTL)</text>
+  </g>
+
+  <!-- Row 2: Samples Safety Net -->
+  <g filter="url(#shadow)">
+    <rect x="224" y="176" width="320" height="62" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="384" y="204" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">Precomputed Samples (No Live OCR)</text>
+    <text x="384" y="224" text-anchor="middle" font-size="12" fill="#15803d">POST /api/samples/:id → Store</text>
+  </g>
+  <path d="M 108 148 L 108 207 L 220 207" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 544 207 L 1058 207 L 1058 152" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <!-- Row 3: Retrieval & LLM -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="276" width="180" height="72" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <text x="126" y="308" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Query</text>
+    <text x="126" y="329" text-anchor="middle" font-size="12" fill="#475569">Urdu / English / Mixed</text>
+  </g>
+
+  <line x1="216" y1="312" x2="310" y2="312" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="314" y="276" width="250" height="72" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+    <text x="439" y="308" text-anchor="middle" font-size="15" font-weight="700" fill="#065f46">Retrieve API (BM25)</text>
+    <text x="439" y="329" text-anchor="middle" font-size="12" fill="#047857">POST /api/retrieve (doc + KB)</text>
+  </g>
+
+  <line x1="564" y1="312" x2="650" y2="312" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="654" y="276" width="220" height="72" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="764" y="308" text-anchor="middle" font-size="15" font-weight="700" fill="#5b21b6">Member A LLM</text>
+    <text x="764" y="329" text-anchor="middle" font-size="12" fill="#6d28d9">Q&amp;A / Risk / Complaint</text>
+  </g>
+
+  <line x1="874" y1="312" x2="940" y2="312" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="944" y="276" width="176" height="72" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <text x="1032" y="308" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Cited Answer</text>
+    <text x="1032" y="329" text-anchor="middle" font-size="12" fill="#475569">Simple Urdu + Page Ref</text>
+  </g>
+
+  <!-- Store to Retrieve connector -->
+  <path d="M 1090 148 L 1090 250 L 439 250 L 439 272" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+
+  <!-- Row 4: Knowledge Base Build -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="400" width="180" height="68" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+    <text x="126" y="430" text-anchor="middle" font-size="15" font-weight="700" fill="#854d0e">/kb/*.md|.txt|.json</text>
+    <text x="126" y="450" text-anchor="middle" font-size="12" fill="#a16207">Member D Knowledge Base</text>
+  </g>
+
+  <line x1="216" y1="434" x2="290" y2="434" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="294" y="400" width="180" height="68" rx="10" fill="#ffffff" stroke="#ca8a04" stroke-width="2"/>
+    <text x="384" y="430" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">npm run kb:build</text>
+    <text x="384" y="450" text-anchor="middle" font-size="12" fill="#475569">Build-time Chunker</text>
+  </g>
+
+  <line x1="474" y1="434" x2="548" y2="434" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="552" y="400" width="200" height="68" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+    <text x="652" y="430" text-anchor="middle" font-size="15" font-weight="700" fill="#854d0e">lib/kb-index.json</text>
+    <text x="652" y="450" text-anchor="middle" font-size="12" fill="#a16207">Cached at Module Scope</text>
+  </g>
+
+  <path d="M 652 400 L 652 372 L 439 372 L 439 352" fill="none" stroke="#ca8a04" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+</svg>
