@@ -117,3 +117,26 @@ export const SamplesListResponseSchema = z.object({
   samples: z.array(SampleSummarySchema),
 });
 export type SamplesListResponse = z.infer<typeof SamplesListResponseSchema>;
+
+export const AskRequestSchema = z.object({
+  question: z.string().trim().min(1, 'question must be a non-empty string').max(1000),
+  docId: z.string().trim().min(1).optional(),
+});
+export type AskRequest = z.infer<typeof AskRequestSchema>;
+
+export const AskCitationSchema = z.object({
+  title: z.string(),
+  pageStart: z.number().int().min(1),
+  pageEnd: z.number().int().min(1),
+  citation: z.string(),
+  source: ChunkSourceSchema,
+  sourceUrl: z.string().optional(),
+});
+export type AskCitation = z.infer<typeof AskCitationSchema>;
+
+export const AskResponseSchema = z.object({
+  answer: z.string(),
+  citations: z.array(AskCitationSchema),
+  noRelevantResults: z.boolean(),
+});
+export type AskResponse = z.infer<typeof AskResponseSchema>;

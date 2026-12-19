@@ -1,47 +1,25 @@
-# HaqCheck AI — Frontend starter
+# HaqCheck AI
 
-A Next.js 14 + React + TypeScript + Tailwind CSS frontend starter for the HaqCheck AI hackathon MVP.
+A Next.js 14 + React + TypeScript + Tailwind CSS app for uploading documents, extracting their text, and asking source-grounded questions.
 
 ## Run locally
 
 1. Install Node.js (LTS).
-2. Open this folder in VS Code.
-3. In the terminal run:
+2. Copy `.env.example` to `.env.local` and set `GEMINI_API_KEY` or `OPENAI_API_KEY`. Image OCR and chat require a valid provider key.
+3. Install dependencies and run the app:
 
 ```bash
 npm install
 npm run dev
 ```
 
-4. Open http://localhost:3000
+4. Open http://localhost:3000. Check `/api/health`; `env.llm` should be `true`.
 
 ## Pages
 
 - `/` — landing page and PDF/JPG/PNG upload UI
-- `/dashboard` — document analysis dashboard
+- `/dashboard` — extracted text from the uploaded document
 - `/ask` — question-and-answer chat UI
-- `/complaint` — editable complaint draft and checklist
+- `/complaint` — editable draft based on the user's document and issue description
 
-## Important integration notes
-
-This is a frontend starter. The dashboard uses demo data from `lib/mock-data.ts`; the chat returns a clearly labelled placeholder response. The selected file name is saved in `sessionStorage`, but the file is not uploaded to a server yet.
-
-Before integrating, agree the API request/response contract with the backend teammate. The PRD's extraction schema is the starting point. Replace mock data and placeholder handlers with your team's actual API endpoints. Do not display demo facts as real extracted facts in production.
-
-## Suggested Git workflow
-
-Create a feature branch before making changes:
-
-```bash
-git switch -c feature/frontend
-```
-
-Commit your work:
-
-```bash
-git add .
-git commit -m "Build HaqCheck frontend MVP"
-git push -u origin feature/frontend
-```
-
-Open a pull request so the team can review and merge it.
+Image uploads fail with an actionable error if OCR is not configured or cannot extract text; empty results are never saved as successful uploads. Documents are stored in memory locally unless Redis or KV is configured.

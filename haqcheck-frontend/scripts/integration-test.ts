@@ -36,6 +36,7 @@ async function main() {
   const health = HealthResponseSchema.parse(await healthRes.json());
   assert.equal(health.ok, true);
   console.log('✔ GET /api/health passed');
+  const hasVisionProvider = health.env.llm;
 
   // 2a. Multi-page PDF
   const resA = await uploadFixture('a-multipage-text.pdf', 'application/pdf');
@@ -51,22 +52,33 @@ async function main() {
 
   // 2b. Scanned/image-only PDF
   const resB = await uploadFixture('b-scanned-image-only.pdf', 'application/pdf');
-  assert.equal(resB.status, 200, 'fixture (b) status');
-  const docB = UploadResponseSchema.parse(resB.json);
-  assert.equal(docB.pageCount, 1);
-  assert.ok(
-    docB.pages[0].source === 'vision' || docB.warnings.length > 0,
-    'fixture (b) attempted vision or recorded warning when key unset'
-  );
-  console.log('✔ POST /api/upload fixture (b) passed');
+  if (hasVisionProvider) {
+    assert.equal(resB.status, 200, 'fixture (b) status');
+    const docB = UploadResponseSchema.parse(resB.json);
+    assert.equal(docB.pageCount, 1);
+    assert.ok(docB.chunkCount > 0, 'scanned PDF extraction must produce searchable text');
+    assert.equal(docB.pages[0].source, 'vision');
+    console.log('✔ POST /api/upload fixture (b) passed');
+  } else {
+    assert.equal(resB.status, 422, 'fixture (b) rejects when no text can be extracted');
+    const errB = ApiErrorSchema.parse(resB.json);
+    assert.equal(errB.error.code, 'NO_TEXT_EXTRACTED');
+    console.log('✔ POST /api/upload fixture (b) missing provider handled');
+  }
 
   // 2c. PNG image
   const resC = await uploadFixture('c-text-photo.png', 'image/png');
-  assert.equal(resC.status, 200, 'fixture (c) status');
-  const docC = UploadResponseSchema.parse(resC.json);
-  assert.equal(docC.pageCount, 1);
-  assert.equal(docC.pages[0].source, 'vision');
-  console.log('✔ POST /api/upload fixture (c) passed');
+  if (hasVisionProvider) {
+    assert.equal(resC.status, 422, 'fixture (c) has no readable text');
+    const errC = ApiErrorSchema.parse(resC.json);
+    assert.equal(errC.error.code, 'IMAGE_TEXT_NOT_FOUND');
+    console.log('✔ POST /api/upload fixture (c) empty image rejected');
+  } else {
+    assert.equal(resC.status, 503, 'fixture (c) reports missing vision provider');
+    const errC = ApiErrorSchema.parse(resC.json);
+    assert.equal(errC.error.code, 'VISION_NOT_CONFIGURED');
+    console.log('✔ POST /api/upload fixture (c) missing provider handled');
+  }
 
   // 2d. Plain .txt
   const resD = await uploadFixture('d-plain-text.txt', 'text/plain');
@@ -133,7 +145,7 @@ async function main() {
   );
   console.log(`✔ POST /api/retrieve page 3 citation passed (${retDoc.results[0].citation})`);
 
-  // 5. KB scope check
+  // 5. Empty KB check (placeholder content is not treated as verified guidance)
   const retKbRes = await fetch(`${BASE_URL}/api/retrieve`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -145,9 +157,9 @@ async function main() {
   });
   assert.equal(retKbRes.status, 200);
   const retKb = RetrieveResponseSchema.parse(await retKbRes.json());
-  assert.ok(retKb.results.length >= 1);
-  assert.equal(retKb.results[0].source, 'kb');
-  console.log('✔ POST /api/retrieve scope=kb passed');
+  assert.equal(retKb.noRelevantResults, true);
+  assert.equal(retKb.results.length, 0);
+  console.log('✔ POST /api/retrieve empty KB returns no relevant results');
 
   // 6. Unknown docId -> 404
   const retMissing = await fetch(`${BASE_URL}/api/retrieve`, {

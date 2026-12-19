@@ -1,6 +1,98 @@
 'use client';
+
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { AlertTriangle, CalendarDays, FileText, IndianRupee, MessageCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
-import { analysis } from '@/lib/mock-data';
-export default function DashboardPage() { const [file,setFile]=useState('Sample electricity bill.pdf'); useEffect(()=>{setFile(sessionStorage.getItem('haqcheck-file-name') || 'Sample electricity bill.pdf');},[]); return <div className="mx-auto max-w-6xl px-4 py-8"><div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-sm font-bold text-brand-600">DOCUMENT ANALYSIS</p><h1 className="mt-1 text-3xl font-extrabold">Your document overview</h1><p className="mt-2 text-sm text-slate-500">{file} · <span className="text-brand-700">{analysis.document_type}</span></p></div><Link href="/" className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-bold">Upload another</Link></div><section className="mt-7 rounded-2xl border border-emerald-100 bg-white p-6"><h2 className="font-bold">سادہ اردو میں خلاصہ</h2><p dir="rtl" className="urdu mt-3 text-lg text-slate-700">{analysis.summary_urdu}</p><p className="mt-3 text-xs text-slate-500">Demo content for UI preview — connect the analysis API to show real extracted content.</p></section><section className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{analysis.amounts.map((a)=><div key={a.label} className="rounded-2xl border border-slate-100 bg-white p-5"><div className="flex items-center gap-2 text-sm text-slate-500"><IndianRupee size={17}/>{a.label}</div><p className="mt-3 text-2xl font-extrabold">{a.value}</p><p className="mt-2 text-xs text-slate-500">Source: “{a.source_quote}” · Page {a.page}</p></div>)}<div className="rounded-2xl border border-slate-100 bg-white p-5"><div className="flex items-center gap-2 text-sm text-slate-500"><CalendarDays size={17}/>Payment deadline</div><p className="mt-3 text-2xl font-extrabold">{analysis.deadlines[0].date}</p><p className="mt-2 text-xs text-slate-500">Source: “{analysis.deadlines[0].source_quote}” · Page 1</p></div></section><section className="mt-5 grid gap-5 lg:grid-cols-2"><div className="rounded-2xl border border-slate-100 bg-white p-6"><h2 className="flex items-center gap-2 font-bold"><CheckCircle2 className="text-brand-600"/>What you need to do</h2><ul className="mt-4 space-y-3">{analysis.obligations_urdu.map(x=><li dir="rtl" className="urdu rounded-lg bg-brand-50 p-3 text-sm" key={x}>{x}</li>)}</ul></div><div className="rounded-2xl border border-red-100 bg-white p-6"><h2 className="flex items-center gap-2 font-bold"><AlertTriangle className="text-red-600"/>Risk flags</h2>{analysis.risk_flags.map(r=><div key={r.title_urdu} className="mt-4 rounded-xl bg-red-50 p-4"><div className="flex items-center justify-between gap-2"><b dir="rtl" className="urdu">{r.title_urdu}</b><span className="rounded-full bg-red-100 px-2 py-1 text-xs font-bold text-red-700">HIGH</span></div><p dir="rtl" className="urdu mt-2 text-sm">{r.explanation_urdu}</p><p className="mt-3 border-t border-red-100 pt-2 text-xs text-slate-600">“{r.source_quote}” · Page {r.page}</p></div>)}</div></section><div className="mt-6 flex flex-wrap gap-3"><Link href="/ask" className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 font-bold text-white">Ask HaqCheck <MessageCircle size={17}/></Link><Link href="/complaint" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 font-bold">Generate complaint <ArrowRight size={17}/></Link></div><p className="mt-6 text-xs text-slate-500">HaqCheck AI is an explanation aid, not a lawyer or a source of legal advice. Verify information before taking action.</p></div>; }
+import { ArrowRight, MessageCircle } from 'lucide-react';
+
+type DocumentPage = {
+  page: number;
+  text: string;
+  source: 'text' | 'vision';
+};
+
+type DocumentData = {
+  filename: string;
+  pages: DocumentPage[];
+  warnings: string[];
+};
+
+export default function DashboardPage() {
+  const [document, setDocument] = useState<DocumentData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const docId = sessionStorage.getItem('haqcheck-doc-id');
+    if (!docId) {
+      setError('Upload a document to see its extracted text.');
+      setLoading(false);
+      return;
+    }
+
+    fetch(`/api/documents/${encodeURIComponent(docId)}`)
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error?.message || 'Could not load this document.');
+        }
+        setDocument(data);
+      })
+      .catch((err: unknown) => {
+        setError(err instanceof Error ? err.message : 'Could not load this document.');
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p className="text-sm font-bold text-brand-600">DOCUMENT ANALYSIS</p>
+          <h1 className="mt-1 text-3xl font-extrabold">Your document</h1>
+          {document && <p className="mt-2 text-sm text-slate-500">{document.filename}</p>}
+        </div>
+        <Link href="/" className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-bold">
+          Upload another
+        </Link>
+      </div>
+
+      {loading && <p className="mt-8 text-slate-500">Loading extracted text...</p>}
+      {error && (
+        <p role="alert" className="mt-8 rounded-xl bg-red-50 p-4 text-sm text-red-700">
+          {error}
+        </p>
+      )}
+      {document && (
+        <>
+          {document.warnings.length > 0 && (
+            <div className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
+              {document.warnings.map((warning) => <p key={warning}>{warning}</p>)}
+            </div>
+          )}
+          <section className="mt-7 space-y-4">
+            <h2 className="text-xl font-bold">Text extracted from your document</h2>
+            {document.pages.map((page) => (
+              <article key={page.page} className="rounded-2xl border border-slate-200 bg-white p-5">
+                <h3 className="text-sm font-bold text-slate-500">Page {page.page}</h3>
+                <pre dir="auto" className="mt-3 whitespace-pre-wrap font-sans text-sm leading-7 text-slate-700">
+                  {page.text || 'No readable text was extracted from this page.'}
+                </pre>
+              </article>
+            ))}
+          </section>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/ask" className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 font-bold text-white">
+              Ask about this document <MessageCircle size={17} />
+            </Link>
+            <Link href="/complaint" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 font-bold">
+              Draft a complaint <ArrowRight size={17} />
+            </Link>
+          </div>
+        </>
+      )}
+      <p className="mt-6 text-xs text-slate-500">
+        HaqCheck AI explains documents; it is not a lawyer or a source of legal advice.
+      </p>
+    </div>
+  );
+}

@@ -83,7 +83,7 @@ test('chunkDocument handles empty, short, multi-page, and huge single-paragraph 
   assert.equal(hugeChunks[hugeChunks.length - 1].pageEnd, 2);
 });
 
-test('retrieve ranks expected document and KB chunks and rejects unknown docId', async () => {
+test('retrieve ranks document chunks, leaves the empty KB ungrounded, and rejects unknown docId', async () => {
   const docId = 'doc_unit_test_1';
   const pages = [
     { page: 1, text: 'General consumer account details and address.' },
@@ -130,8 +130,8 @@ test('retrieve ranks expected document and KB chunks and rejects unknown docId',
     scope: 'kb',
     topK: 3,
   });
-  assert.ok(kbRes.results.length >= 1);
-  assert.equal(kbRes.results[0].source, 'kb');
+  assert.equal(kbRes.noRelevantResults, true);
+  assert.deepEqual(kbRes.results, []);
 
   await assert.rejects(
     () => retrieve({ query: 'test', docId: 'doc_does_not_exist', scope: 'document' }),

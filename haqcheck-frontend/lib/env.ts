@@ -8,7 +8,7 @@ export function getEnvConfig() {
 
   return {
     geminiApiKey: process.env.GEMINI_API_KEY?.trim() || '',
-    geminiModel: process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash',
+    geminiModel: process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite',
     openaiApiKey: process.env.OPENAI_API_KEY?.trim() || '',
     openaiModel: process.env.OPENAI_MODEL?.trim() || 'gpt-4o-mini',
     kvRestApiUrl: process.env.KV_REST_API_URL?.trim() || '',
@@ -19,7 +19,6 @@ export function getEnvConfig() {
       Number.isFinite(maxVisionPagesRaw) && maxVisionPagesRaw > 0
         ? Math.floor(maxVisionPagesRaw)
         : 10,
-    mockApi: process.env.MOCK_API === 'true',
     embeddingsProvider: process.env.EMBEDDINGS_PROVIDER?.trim() || '',
     allowedOrigins: (process.env.ALLOWED_ORIGINS || '')
       .split(',')

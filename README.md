@@ -22,20 +22,19 @@ Open `http://localhost:3000` and verify `http://localhost:3000/api/health`.
 
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
-| `GEMINI_API_KEY` | Optional* | — | Google Gemini API key for scanned PDF / image OCR fallback |
-| `GEMINI_MODEL` | Optional | `gemini-2.5-flash` | Gemini model ID |
-| `OPENAI_API_KEY` | Optional* | — | OpenAI API key (used if `GEMINI_API_KEY` is unset) |
+| `GEMINI_API_KEY` | Required for image OCR/chat | — | Google Gemini API key |
+| `GEMINI_MODEL` | Optional | `gemini-3.5-flash-lite` | Gemini model ID |
+| `OPENAI_API_KEY` | Required for image OCR/chat if Gemini is unset | — | OpenAI API key fallback |
 | `OPENAI_MODEL` | Optional | `gpt-4o-mini` | OpenAI model ID |
 | `KV_REST_API_URL` | Prod | — | Upstash / Vercel KV REST URL (24h document TTL) |
 | `KV_REST_API_TOKEN` | Prod | — | Upstash / Vercel KV REST token |
 | `REDIS_URL` | Prod* | — | Standard Redis URL (`node-redis`) used if KV REST is unset |
 | `MAX_UPLOAD_MB` | Optional | `4` | Upload size limit in MB (Vercel body cap is ~4.5 MB) |
 | `MAX_VISION_PAGES` | Optional | `10` | Max scanned PDF pages sent to vision per document |
-| `MOCK_API` | Optional | `false` | Return fixture responses without calling external providers |
 | `EMBEDDINGS_PROVIDER` | Optional | — | Optional embeddings re-ranker flag (BM25 used when blank) |
 | `ALLOWED_ORIGINS` | Optional | — | Comma-separated CORS origins (empty = same-origin only) |
 
-\* At least one vision key (`GEMINI_API_KEY` or `OPENAI_API_KEY`) is needed for scanned PDFs and image uploads.
+At least one valid provider key (`GEMINI_API_KEY` or `OPENAI_API_KEY`) is needed for image OCR and chat. The health endpoint reports whether an LLM provider is configured.
 
 > **Serverless Storage Warning**: Store priority is `KV_REST_API_URL + KV_REST_API_TOKEN` → `REDIS_URL` → in-memory `Map` (local dev only). **Vercel serverless instances do not share memory** — configure Vercel KV or `REDIS_URL` for production.
 
@@ -85,7 +84,7 @@ HaqCheck_AI/
 │   ├── architecture.md      # Mermaid diagram
 │   └── architecture.svg     # Presentation SVG
 ├── kb/
-│   └── _sample.md           # Placeholder KB entry
+│   └──                   # Add verified official guidance here
 ├── lib/ai/                  # AI prompts, schema & Python RAG prototypes
 ├── test/fixtures/           # Verification fixtures (a)-(g)
 └── haqcheck-frontend/
@@ -107,7 +106,7 @@ Drop `.md`, `.txt`, or `.json` files into `/kb/` and run `npm run kb:build` insi
 ## Known Limitations
 
 - Vercel serverless request bodies are capped at ~4.5 MB (`MAX_UPLOAD_MB=4`).
-- Scanned PDF pages rely on an external vision API key (`GEMINI_API_KEY` or `OPENAI_API_KEY`); if unset, a warning is returned instead of failing the upload.
+- Image OCR and chat require a valid provider key (`GEMINI_API_KEY` or `OPENAI_API_KEY`). If OCR is unavailable or extracts no text, the upload fails instead of saving an empty document.
 - Without `KV_REST_API_URL` / `KV_REST_API_TOKEN`, uploaded documents are stored in-memory only.
 
 ## Team Roles

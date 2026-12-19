@@ -90,37 +90,6 @@ export async function POST(req: NextRequest) {
 
   const docId = `doc_${crypto.randomBytes(8).toString('hex')}`;
 
-  if (cfg.mockApi) {
-    const mockPages = [
-      {
-        page: 1,
-        text: 'Sample Electricity Bill\nConsumer: Ahmed Khan\nDue Date: 28 Dec 2026\nTotal Payable: Rs. 14,500',
-        source: 'text' as const,
-        charCount: 96,
-      },
-    ];
-    const mockResp: UploadResponse = {
-      docId,
-      filename,
-      mimeType,
-      pageCount: 1,
-      pages: mockPages,
-      text: `[[PAGE 1]]\n${mockPages[0].text}`,
-      chunkCount: 1,
-      warnings: ['MOCK_API=true: returned fixture data'],
-      truncated: false,
-    };
-    const meta: DocumentGetResponse = { ...mockResp, createdAt: new Date().toISOString() };
-    const chunks = chunkDocument({
-      docId,
-      source: 'document',
-      title: filename,
-      pages: mockPages,
-    });
-    await getStore().saveDocument(docId, { meta, chunks });
-    return jsonOk(mockResp, 200, req);
-  }
-
   try {
     const extracted = await extractDocument(buffer, mimeType as AllowedMimeType);
     const chunks = chunkDocument({
@@ -129,6 +98,12 @@ export async function POST(req: NextRequest) {
       title: filename,
       pages: extracted.pages,
     });
+    if (chunks.length === 0) {
+      throw new DocumentParseError(
+        'NO_TEXT_EXTRACTED',
+        'No readable text could be extracted from this document. Try a clearer scan or image.'
+      );
+    }
 
     const response: UploadResponse = {
       docId,
@@ -156,7 +131,8 @@ export async function POST(req: NextRequest) {
     return jsonOk(response, 200, req);
   } catch (err) {
     if (err instanceof DocumentParseError) {
-      return jsonError(422, err.code, err.message, req);
+      const status = err.code === 'VISION_NOT_CONFIGURED' ? 503 : 422;
+      return jsonError(status, err.code, err.message, req);
     }
     console.error(
       `[upload] docId=${docId} failed ms=${Date.now() - startMs} err=${err instanceof Error ? err.name : 'UnknownError'}`

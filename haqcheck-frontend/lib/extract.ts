@@ -150,15 +150,34 @@ async function extractImage(
   buffer: Buffer,
   mimeType: string
 ): Promise<ExtractionResult> {
-  const warnings: string[] = [];
-  let text = '';
+  const { geminiApiKey, openaiApiKey } = getEnvConfig();
+  if (!geminiApiKey && !openaiApiKey) {
+    throw new DocumentParseError(
+      'VISION_NOT_CONFIGURED',
+      'Image OCR requires GEMINI_API_KEY or OPENAI_API_KEY. Configure a vision provider and try again.'
+    );
+  }
+
+  let rawText: string;
 
   try {
-    const raw = await transcribeWithVision(buffer, mimeType);
-    text = cleanPageText(raw);
+    rawText = await transcribeWithVision(buffer, mimeType);
   } catch (err) {
-    const msg = err instanceof Error ? err.message : 'Vision transcription failed';
-    warnings.push(`Image vision transcription failed: ${msg}`);
+    console.error(
+      `[extract] image vision transcription failed: ${err instanceof Error ? err.message : 'UnknownError'}`
+    );
+    throw new DocumentParseError(
+      'IMAGE_OCR_FAILED',
+      'Could not extract text from this image. Try a clearer, upright image or check the configured vision provider.'
+    );
+  }
+
+  const text = cleanPageText(rawText);
+  if (!text || /^\[no text found\]$/i.test(text)) {
+    throw new DocumentParseError(
+      'IMAGE_TEXT_NOT_FOUND',
+      'No readable text was found in this image. Try a clearer, upright image.'
+    );
   }
 
   const pages: PageInfo[] = [
@@ -174,7 +193,7 @@ async function extractImage(
     pageCount: 1,
     pages,
     text: formatCanonicalText(pages),
-    warnings,
+    warnings: [],
     truncated: false,
   };
 }
