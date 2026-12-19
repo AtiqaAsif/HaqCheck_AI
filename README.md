@@ -28,6 +28,7 @@ Open `http://localhost:3000` and verify `http://localhost:3000/api/health`.
 | `OPENAI_MODEL` | Optional | `gpt-4o-mini` | OpenAI model ID |
 | `KV_REST_API_URL` | Prod | — | Upstash / Vercel KV REST URL (24h document TTL) |
 | `KV_REST_API_TOKEN` | Prod | — | Upstash / Vercel KV REST token |
+| `REDIS_URL` | Prod* | — | Standard Redis URL (`node-redis`) used if KV REST is unset |
 | `MAX_UPLOAD_MB` | Optional | `4` | Upload size limit in MB (Vercel body cap is ~4.5 MB) |
 | `MAX_VISION_PAGES` | Optional | `10` | Max scanned PDF pages sent to vision per document |
 | `MOCK_API` | Optional | `false` | Return fixture responses without calling external providers |
@@ -36,7 +37,7 @@ Open `http://localhost:3000` and verify `http://localhost:3000/api/health`.
 
 \* At least one vision key (`GEMINI_API_KEY` or `OPENAI_API_KEY`) is needed for scanned PDFs and image uploads.
 
-> **Serverless Storage Warning**: When `KV_REST_API_URL` / `KV_REST_API_TOKEN` are unset, an in-memory `Map` is used for local dev. **Vercel serverless instances do not share memory** — configure Vercel KV / Upstash Redis for production.
+> **Serverless Storage Warning**: Store priority is `KV_REST_API_URL + KV_REST_API_TOKEN` → `REDIS_URL` → in-memory `Map` (local dev only). **Vercel serverless instances do not share memory** — configure Vercel KV or `REDIS_URL` for production.
 
 ## API Reference
 

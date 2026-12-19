@@ -36,5 +36,5 @@ Inspected from the repository on branch `main` before writing any code.
 - No database or vector store is currently configured.
 - `lib/ai/knowledge-base.json` exists with 6 NEPRA/PITC electricity billing entries.
 - **Decision**:
-  - Document store: `Store` interface with Upstash/Vercel KV REST adapter (`KV_REST_API_URL` + `KV_REST_API_TOKEN`, 24h TTL) for Vercel serverless, and an in-memory `Map` fallback for local dev.
+  - Document store: `Store` interface with Upstash/Vercel KV REST adapter (`KV_REST_API_URL` + `KV_REST_API_TOKEN`), `node-redis` (`redis`, `REDIS_URL`) fallback, and an in-memory `Map` fallback for local dev (24h TTL).
   - Knowledge base: `/kb/*.md|.txt|.json` compiled at build time (`npm run kb:build`) into `haqcheck-frontend/lib/kb-index.json` and cached at module scope.

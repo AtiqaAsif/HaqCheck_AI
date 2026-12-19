@@ -13,6 +13,7 @@ export function getEnvConfig() {
     openaiModel: process.env.OPENAI_MODEL?.trim() || 'gpt-4o-mini',
     kvRestApiUrl: process.env.KV_REST_API_URL?.trim() || '',
     kvRestApiToken: process.env.KV_REST_API_TOKEN?.trim() || '',
+    redisUrl: process.env.REDIS_URL?.trim() || '',
     maxUploadMb: Number.isFinite(maxUploadMbRaw) && maxUploadMbRaw > 0 ? maxUploadMbRaw : 4,
     maxVisionPages:
       Number.isFinite(maxVisionPagesRaw) && maxVisionPagesRaw > 0

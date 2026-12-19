@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
     time: new Date().toISOString(),
     env: {
       llm: Boolean(cfg.geminiApiKey || cfg.openaiApiKey),
-      storage: Boolean(cfg.kvRestApiUrl && cfg.kvRestApiToken),
+      storage: Boolean((cfg.kvRestApiUrl && cfg.kvRestApiToken) || cfg.redisUrl),
     },
   };
 
